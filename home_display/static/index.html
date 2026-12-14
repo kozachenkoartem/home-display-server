@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Display Server</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<main>
+  <header><h1>Home Display Server</h1><p>Монохромный эмулятор · 140 × 32</p><a href="/font-editor">Font Editor</a> · <a href="/weather">Настройки погоды</a></header>
+  <section class="panel">
+    <div class="toolbar">
+      <label>Экран <select id="screen"></select></label>
+      <label>Главный экран <select id="layout"><option value="0">1 · мягкий</option><option value="1">2 · насыщенный</option><option value="2">3 · геометричный</option><option value="3">4 · акцент</option><option value="4">5 · контрастный</option></select></label>
+      <label>Масштаб <select id="scale"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>6</option><option>8</option></select></label>
+      <label><input id="grid" type="checkbox"> Сетка</label>
+      <label><input id="glow" type="checkbox" checked> Свечение</label>
+    </div>
+    <div class="display-scroll"><div class="display glow" id="display"><canvas id="canvas" width="140" height="32" aria-label="Изображение дисплея"></canvas><canvas id="gridCanvas" aria-hidden="true"></canvas></div></div>
+    <div class="controls"><div class="encoder"><button id="left" title="Стрелка влево">↶ Влево</button><button id="press" title="Enter или пробел">● Нажать</button><button id="right" title="Стрелка вправо">Вправо ↷</button></div><button id="download">Скачать PNG</button></div>
+    <p class="hint">Энкодер: ← и → — переключение, Enter или пробел — главный экран.</p>
+    <p id="error" role="alert"></p>
+  </section>
+  <section class="panel"><h2>Демонстрационные данные</h2>
+    <label>Данные погоды <select id="weatherMode"><option value="live">Прогноз</option><option value="demo">Демонстрация</option></select></label>
+    <p id="weatherState" class="hint">Получение состояния погоды…</p>
+    <p class="hint">Погода: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Коды и единицы преобразованы для отображения.</p>
+    <div class="toolbar"><button id="forecastPrev" type="button">← Страница прогноза</button><span id="forecastPage"></span><button id="forecastNext" type="button">Страница прогноза →</button></div>
+    <form id="data"><fieldset id="demoFields" class="form">
+      <label>Время <input type="time" id="time" required></label>
+      <label>Дата <input type="date" id="date" required></label>
+      <label>Сейчас, °C <input type="number" id="current" min="-99" max="99" value="5" required></label>
+      <label>Минимум, °C <input type="number" id="low" min="-99" max="99" value="-2" required></label>
+      <label>Максимум, °C <input type="number" id="high" min="-99" max="99" value="8" required></label>
+      <label>Давление, мм рт. ст. <input type="number" id="pressure" min="650" max="850" value="752" required></label>
+      <label>Погода <select id="weather"><option value="sun">Солнце</option><option value="partly_cloudy">Переменная облачность</option><option value="cloud">Облачно</option><option value="rain">Дождь</option><option value="snow">Снег</option><option value="fog">Туман</option><option value="storm">Гроза</option><option value="">Неизвестно</option></select></label>
+      <label>Строка экрана 1 <input id="line1" maxlength="22" placeholder="По умолчанию"></label>
+      <label>Строка экрана 2 <input id="line2" maxlength="22" placeholder="По умолчанию"></label>
+      <label>Строка экрана 3 <input id="line3" maxlength="22" placeholder="По умолчанию"></label>
+      <label>История давления через запятую <input id="history" placeholder="746, 748, 750"></label>
+    </fieldset></form>
+    <p class="hint">Строки заменяют демонстрационный текст на дополнительных экранах и уведомлениях. Пустое поле оставляет стандартный пример. Для графика укажите от 2 до 40 целых значений.</p>
+  </section>
+  <section class="panel"><details><summary>Framebuffer: <span id="bytes">—</span></summary><pre id="hex"></pre></details></section>
+  <section class="panel"><h2>Галерея экранов</h2><p class="hint">Создайте снимки всех экранов и вариантов главного экрана с текущими данными.</p><button id="galleryButton">Обновить галерею</button><div id="gallery" class="gallery"></div></section>
+</main>
+</body>
+</html>

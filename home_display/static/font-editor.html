@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Font Editor</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/font-editor.js"></script></head>
+<body><main><header><h1>Font Editor</h1><p>Однобитные символы и пиктограммы</p><a href="/">← Эмулятор</a></header>
+<section class="panel"><h2>Шрифты и пиктограммы первого экрана</h2><p class="hint">Выберите ресурс для каждой части экрана. Чтобы изменить его, нажмите «Редактировать» рядом с выбором.</p>
+<div class="form">
+<label>Часы <select id="slot-clock"></select></label><button data-edit-slot="clock">Редактировать часы</button>
+<label>Текущая температура <select id="slot-current"></select></label><button data-edit-slot="current">Редактировать температуру</button>
+<label>Дата <select id="slot-date"></select></label><button data-edit-slot="date">Редактировать дату</button>
+<label>Минимум / максимум <select id="slot-range"></select></label><button data-edit-slot="range">Редактировать прогноз</button>
+<label>Погода <select id="slot-icons"></select></label><button data-edit-slot="icons">Редактировать пиктограммы</button>
+</div></section>
+<section class="panel"><div class="toolbar">
+<strong id="editingSlot">Редактируется: часы</strong>
+<label>Имя файла <input id="fileName" value="my-font" maxlength="64"></label><button id="save">Сохранить набор</button>
+<span id="iconPickerWrap" hidden><label>Пиктограмма <select id="iconPicker"></select></label></span>
+<label>Символ <input id="key" value="0" maxlength="32"></label><button id="select">Открыть символ</button>
+</div><p id="status" role="status"></p></section>
+<section class="panel"><div class="form">
+<label>Ширина <input id="width" type="number" min="1" max="64"></label>
+<label>Высота <input id="height" type="number" min="1" max="64"></label>
+<label>Шаг символа <input id="advance" type="number" min="0" max="128"></label>
+<label>Базовая линия символа <input id="glyphBaseline" type="number" min="0" max="64"></label>
+<label>Интервал <input id="spacing" type="number" min="0" max="32"></label>
+<label>Базовая линия набора <input id="baseline" type="number" min="0" max="64"></label>
+<button id="resize">Применить размеры и метрики</button></div>
+<p>Левая кнопка — рисовать, правая — стирать. Один жест отменяется целиком.</p>
+<div class="display-scroll"><canvas id="editor" aria-label="Сетка символа"></canvas></div>
+<div class="toolbar"><button id="undo">Отменить</button><button id="redo">Повторить</button>
+<button data-shift="-1,0">←</button><button data-shift="1,0">→</button><button data-shift="0,-1">↑</button><button data-shift="0,1">↓</button>
+<button id="copy">Копировать</button><button id="paste">Вставить</button><button id="clear">Очистить</button><button id="invert">Инвертировать</button></div></section>
+<section class="panel"><h2>Импорт</h2><div class="toolbar"><label>PNG <input id="png" type="file" accept="image/png"></label>
+<label>TTF/OTF <input id="ttf" type="file" accept=".ttf,.otf"></label><label>Размер TTF <input id="ttfSize" type="number" value="24" min="1" max="128"></label><label>Сдвиг X <input id="ttfX" type="number" value="0" min="-128" max="128"></label><label>Сдвиг Y <input id="ttfY" type="number" value="0" min="-128" max="128"></label>
+<label>Порог 0–255 <input id="threshold" type="number" value="128" min="0" max="255"></label><button id="rasterize">Растеризовать символ</button></div>
+<p class="hint">PNG обрезается по размеру сетки без масштабирования, прозрачность — фон. Проверьте лицензию используемого TTF.</p></section>
+<section class="panel"><h2>Предпросмотр</h2>
+<p>Символ 1:1 и ×6</p><canvas id="native"></canvas> <canvas id="zoom"></canvas>
+<p><label>Образец строки (по ширине текста, ×4) <input id="sample" value="08:45" maxlength="128"></label></p>
+<div class="display-scroll"><canvas id="textPreview"></canvas></div>
+<h3>Главный экран 140×32 (×4)</h3>
+<div class="toolbar"><label>Время <input type="time" id="previewTime" value="08:45" required></label><label>Дата <input type="date" id="previewDate" value="2026-12-10" required></label><label>Сейчас °C <input id="current" type="number" value="5" min="-99" max="99" required></label><label>Мин °C <input id="low" type="number" value="-2" min="-99" max="99" required></label><label>Макс °C <input id="high" type="number" value="8" min="-99" max="99" required></label><label>Погода <select id="weather"><option value="sun">Солнце</option><option value="partly_cloudy">Переменная облачность</option><option value="cloud">Облачно</option><option value="rain">Дождь</option><option value="snow">Снег</option><option value="fog">Туман</option><option value="storm">Гроза</option></select></label><button id="previewHome">Обновить кадр</button><button id="previewPng" disabled>PNG кадра</button></div>
+<p id="previewStatus" role="status">Загрузка кадра…</p>
+<div class="display-scroll"><canvas id="homePreview" width="140" height="32" style="width:560px;height:128px"></canvas></div></section>
+<section class="panel"><h2>Экспорт и импорт набора</h2><div class="toolbar"><button id="exportJson">JSON набора</button><button id="exportGlyph">JSON символа</button><button id="exportPng">PNG символа</button><button id="exportAtlas">PNG набора</button><button id="exportBin">BIN набора</button><button id="exportGlyphBin">BIN символа</button><button id="exportHeader">Header набора</button><button id="exportGlyphHeader">Header символа</button><label>Импорт JSON <input id="json" type="file" accept="application/json,.json"></label></div></section>
+</main></body></html>

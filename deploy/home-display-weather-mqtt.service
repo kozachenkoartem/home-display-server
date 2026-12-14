@@ -1,0 +1,24 @@
+[Unit]
+Description=Home Display Weather MQTT Publisher
+Wants=network-online.target
+After=network-online.target home-display-server.service
+
+[Service]
+Type=simple
+User=home-display
+Group=home-display
+WorkingDirectory=/opt/home-display-server
+StateDirectory=home-display-server
+StateDirectoryMode=0700
+ExecStart=/opt/home-display-server/.venv/bin/python -m home_display.weather_mqtt_runner --config /etc/home-display-server/weather-mqtt.json
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

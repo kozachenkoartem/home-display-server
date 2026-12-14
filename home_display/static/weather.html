@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Настройки погоды</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/weather.js"></script></head>
+<body><main><header><h1>Настройки погоды</h1><p><a href="/">← Эмулятор</a></p></header>
+<section class="panel"><form id="weatherSettings" class="form">
+  <label>Провайдер <select id="provider"><option value="open-meteo">Open-Meteo</option></select></label>
+  <label>Широта <input id="latitude" type="number" min="-90" max="90" step="any" required></label>
+  <label>Долгота <input id="longitude" type="number" min="-180" max="180" step="any" required></label>
+  <label>Часовой пояс IANA <input id="timezone" placeholder="Europe/Berlin" required></label>
+  <label>Модель <select id="model"><option value="best_match">Best Match</option><option value="dwd_icon_seamless">DWD ICON</option><option value="ecmwf_ifs">ECMWF IFS</option></select></label>
+  <label>Интервал, минут <input id="interval" type="number" min="5" max="1440" value="15" required></label>
+  <button type="submit">Сохранить</button><button type="button" id="refresh">Обновить сейчас</button>
+</form><p id="message" role="status"></p><p class="hint">Координаты и настройки хранятся локально; координаты отправляются Open-Meteo при запросах. Бесплатный API доступен для некоммерческого использования.</p></section>
+<section class="panel"><h2>Состояние</h2><dl id="diagnostics"></dl>
+<p>Погодные данные: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>; источники моделей: <a href="https://open-meteo.com/en/licence" target="_blank" rel="noopener">Open-Meteo Data Sources</a>. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Коды WMO и единицы преобразованы для отображения.</p></section>
+<section class="panel"><h2>Прогноз на семь дней</h2><div class="display-scroll"><table><thead><tr><th>Дата</th><th>Мин.</th><th>Макс.</th><th>Погода</th><th>Осадки</th><th>Восход</th><th>Закат</th></tr></thead><tbody id="days"></tbody></table></div></section>
+</main></body></html>

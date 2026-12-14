@@ -1,0 +1,26 @@
+[Unit]
+Description=Home Display Server
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=home-display
+Group=home-display
+WorkingDirectory=/opt/home-display-server
+StateDirectory=home-display-server
+StateDirectoryMode=0700
+Environment=HOME_DISPLAY_WEATHER_DIR=/var/lib/home-display-server/weather
+Environment=HOME_DISPLAY_FONT_DIR=/var/lib/home-display-server/fonts
+ExecStart=/opt/home-display-server/.venv/bin/uvicorn home_display.app:app --host 127.0.0.1 --port 8088
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
